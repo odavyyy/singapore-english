@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Singapore English & Singlish</title>
+  <meta name="description" content="Apresentação escolar sobre o inglês de Singapura e o Singlish.">
+  <link rel="icon" href="img/bandeira.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body class="deck">
+
+  <!-- Bandeira reutilizável -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <polygon id="estrela" points="0,-10 2.245,-3.09 9.51,-3.09 3.633,1.18 5.878,8.09 0,3.82 -5.878,8.09 -3.633,1.18 -9.51,-3.09 -2.245,-3.09" fill="#fff"/>
+      <symbol id="bandeira" viewBox="0 0 540 360">
+        <rect width="540" height="180" fill="#EF3340"/>
+        <rect y="180" width="540" height="180" fill="#fff"/>
+        <circle cx="103" cy="92" r="56" fill="#fff"/>
+        <circle cx="127" cy="92" r="53" fill="#EF3340"/>
+        <use href="#estrela" x="148" y="66"/>
+        <use href="#estrela" x="173.7" y="84.7"/>
+        <use href="#estrela" x="163.9" y="114.8"/>
+        <use href="#estrela" x="132.1" y="114.8"/>
+        <use href="#estrela" x="122.3" y="84.7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="viewport" id="viewport">
+    <main class="stage" id="stage" aria-live="polite">
+
+      <!-- 1 · CAPA -->
+      <section class="slide slide-capa" data-titulo="Capa">
+        <div class="capa-texto">
+          <p class="kicker reveal">Trabalho de Inglês · Variedades da língua inglesa</p>
+          <h1 class="reveal">Singapore English<br><em>&amp; Singlish</em></h1>
+          <p class="capa-sub reveal">O inglês de Singapura: história, pronúncia e identidade</p>
+          <ol class="integrantes reveal">
+            <li>Davy dos Santos Mendes</li>
+            <li>Eduardo Yamanaka</li>
+            <li>Evilayne Dalbão</li>
+            <li>Gustavo Mauricio</li>
+            <li>Luis Eduardo</li>
+          </ol>
+        </div>
+        <figure class="capa-bandeira reveal">
+          <svg class="bandeira" role="img" aria-label="Bandeira de Singapura"><use href="#bandeira"/></svg>
+          <figcaption>
+            <span><b>Lua crescente</b> uma nação jovem</span>
+            <span><b>5 estrelas</b> democracia, paz, progresso, justiça e igualdade</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 2 · HISTÓRIA -->
+      <section class="slide slide-historia" data-titulo="História">
+        <header class="slide-head">
+          <p class="kicker">02 · Introdução e história</p>
+          <h2>Como o inglês chegou a Singapura</h2>
+        </header>
+        <div class="historia-grid">
+          <figure class="mapa reveal">
+            <svg viewBox="0 0 600 432" role="img" aria-label="Mapa esquemático: Singapura fica na ponta sul da Península Malaia, entre a Malásia e a Indonésia, perto da linha do Equador">
+              <rect width="600" height="432" fill="#EAF0F2"/>
+              <g fill="#F6F1E7" stroke="#B9B1A3" stroke-width="1.5" stroke-linejoin="round">
+                <polygon points="81.6,0 79.2,36 103.2,64.8 122.4,86.4 129.6,112.8 134.4,139.2 151.2,170.4 172.8,187.2 201.6,204 222,204 220.8,199 213.6,177.6 201.6,148.8 201.6,124.8 182.4,98.4 158.4,74.4 132,62.4 124.8,38.4 105.6,19.2 103.2,0"/>
+                <polygon points="7.2,105.6 60,115.2 88.8,151.2 127.2,187.2 153.6,189.6 187.2,218.4 211.2,264 230.4,288 264,316.8 259.2,379.2 230.4,381.6 175.2,336 129.6,264 96,225.6 69.6,192 31.2,148.8 4.8,120"/>
+                <polygon points="336,196.8 350.4,189.6 384,201.6 432,163.2 487.2,120 523.2,74.4 583.2,110.4 552,134.4 552,216 523.2,264 511.2,326.4 470.4,336 403.2,321.6 364.8,309.6 343.2,259.2 336,225.6"/>
+                <polygon points="244.8,403.2 264,381.6 319.2,391.2 369.6,403.2 422.4,403.2 468,422.4 465.6,444 384,436.8 312,424.8 273.6,415.2"/>
+                <polygon points="228,0 235.2,33.6 249.6,31.2 280.8,2.4 288,0"/>
+              </g>
+              <line x1="0" y1="240" x2="600" y2="240" stroke="#8A97A0" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <text x="8" y="232" class="map-label-sm">Equador</text>
+              <text x="238" y="120" class="map-label">MALÁSIA</text>
+              <text x="70" y="300" class="map-label">INDONÉSIA</text>
+              <text x="440" y="190" class="map-label-sm">Bornéu</text>
+              <text x="420" y="50" class="map-label-it">Mar da China Meridional</text>
+              <text x="20" y="200" class="map-label-it">Estreito de Malaca</text>
+              <circle cx="211.5" cy="208" r="22" fill="none" stroke="#C8102E" stroke-width="3"/>
+              <circle cx="211.5" cy="208" r="6" fill="#EF3340"/>
+              <line x1="233" y1="214" x2="300" y2="236" stroke="#C8102E" stroke-width="2"/>
+              <rect x="296" y="222" width="132" height="34" rx="4" fill="#C8102E"/>
+              <text x="362" y="245" text-anchor="middle" class="map-label-sg">SINGAPURA</text>
+            </svg>
+            <figcaption>Mapa esquemático · ilha de ≈ 735 km², cerca de 6 milhões de habitantes</figcaption>
+          </figure>
+          <ol class="timeline">
+            <li class="reveal"><b>1819</b><span>Stamford Raffles cria um posto comercial britânico</span></li>
+            <li class="reveal"><b>1867</b><span>Singapura vira colônia da Coroa britânica</span></li>
+            <li class="reveal"><b>1965</b><span>Independência: o inglês é mantido como língua comum</span></li>
+            <li class="reveal"><b>1966</b><span>Escola bilíngue: inglês + língua materna</span></li>
+            <li class="reveal destaque"><b>Hoje</b><span>4 línguas oficiais: <i>inglês, malaio, mandarim e tâmil</i></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 3 · INFLUÊNCIAS -->
+      <section class="slide slide-influencias" data-titulo="Influências culturais">
+        <header class="slide-head">
+          <p class="kicker">03 · Influências culturais</p>
+          <h2>Um país, muitas línguas</h2>
+        </header>
+        <div class="populacao reveal" aria-label="Composição da população residente, Censo 2020">
+          <div class="barra">
+            <span style="flex:74.3" class="b-chi">Chineses 74%</span>
+            <span style="flex:13.5" class="b-mal">Malaios 13,5%</span>
+            <span style="flex:9" class="b-ind">Indianos 9%</span>
+            <span style="flex:3.2" class="b-out" title="Outros 3,2%"></span>
+          </div>
+          <p class="fonte">População residente por origem · Censo de Singapura 2020</p>
+        </div>
+        <div class="cards3">
+          <article class="card reveal">
+            <p class="card-lingua">Línguas chinesas</p>
+            <p class="card-sub">hokkien, cantonês, mandarim…</p>
+            <p class="palavra">kiasu</p>
+            <p class="significado">medo de ficar para trás</p>
+          </article>
+          <article class="card reveal">
+            <p class="card-lingua">Malaio</p>
+            <p class="card-sub">língua dos malaios</p>
+            <p class="palavra">makan<br>alamak</p>
+            <p class="significado">comer · “ai, meu Deus!”</p>
+          </article>
+          <article class="card reveal">
+            <p class="card-lingua">Tâmil</p>
+            <p class="card-sub">língua de muitos indianos</p>
+            <p class="palavra">macha</p>
+            <p class="significado">amigo, “mano”</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 · O QUE É SINGLISH -->
+      <section class="slide slide-singlish" data-titulo="O que é Singlish?">
+        <header class="slide-head">
+          <p class="kicker">04 · Singlish</p>
+          <h2>O que é Singlish?</h2>
+        </header>
+        <p class="definicao reveal">A forma <b>informal</b> do inglês de Singapura. <span class="selo">Não é inglês errado: tem regras próprias.</span></p>
+        <div class="comparar reveal">
+          <div class="comp-col">
+            <h3>Standard Singapore English</h3>
+            <p class="onde">escola · trabalho · jornais · governo</p>
+          </div>
+          <div class="comp-col comp-sl">
+            <h3>Singlish</h3>
+            <p class="onde">amigos · família · dia a dia</p>
+          </div>
+          <p class="ex">Is it possible?</p>                 <p class="ex ex-sl">Can or not?</p>
+          <p class="ex">I have already eaten.</p>           <p class="ex ex-sl">I eat already.</p>
+        </div>
+        <p class="nota reveal">A maioria das pessoas usa as duas formas e alterna conforme a situação.</p>
+      </section>
+
+      <!-- 5 · PRONÚNCIA -->
+      <section class="slide slide-pronuncia" data-titulo="Pronúncia">
+        <header class="slide-head">
+          <p class="kicker">05 · Pronúncia</p>
+          <h2>Como soa o inglês de Singapura</h2>
+        </header>
+        <div class="tiles">
+          <article class="tile reveal">
+            <p class="tile-n">1 · Ritmo e entonação</p>
+            <div class="ritmo">
+              <div class="ritmo-linha"><span class="r-lbl">Britânico</span><i class="w">ba</i><i class="f">NA</i><i class="w">na</i></div>
+              <div class="ritmo-linha"><span class="r-lbl">Singapura</span><i class="m">BA</i><i class="m">NA</i><i class="m">NA</i></div>
+            </div>
+            <p class="tile-txt">sílabas com duração parecida</p>
+          </article>
+          <article class="tile reveal">
+            <p class="tile-n">2 · Consoantes</p>
+            <p class="tile-ex">think → <b>tink</b><br>this → <b>dis</b><br>best → <b>bes’</b></p>
+            <p class="tile-txt">“th” vira t/d; finais mais fracas</p>
+          </article>
+          <article class="tile reveal">
+            <p class="tile-n">3 · Vogais</p>
+            <p class="tile-ex">beat <b>=</b> bit<br>pool <b>=</b> pull</p>
+            <p class="tile-txt">pouca diferença entre longa e curta</p>
+          </article>
+          <article class="tile reveal">
+            <p class="tile-n">4 · O “r” final</p>
+            <p class="tile-ex">car → <b>“cá”</b></p>
+            <p class="tile-txt">geralmente não é pronunciado, como no britânico</p>
+          </article>
+        </div>
+        <p class="nota reveal">São tendências comuns, não regras: a pronúncia varia com a pessoa e a situação.</p>
+      </section>
+
+      <!-- 6 · EXPRESSÕES -->
+      <section class="slide slide-expressoes" data-titulo="Expressões típicas">
+        <header class="slide-head">
+          <p class="kicker">06 · Expressões e gírias</p>
+          <h2>As partículas do fim da frase</h2>
+        </header>
+        <div class="particulas">
+          <article class="part reveal">
+            <p class="part-p">lah</p>
+            <p class="part-fn">ênfase ou tom amigável</p>
+            <p class="part-ex">“Come lah!”</p>
+            <p class="part-tr">Vem, vai!</p>
+          </article>
+          <article class="part reveal">
+            <p class="part-p">leh</p>
+            <p class="part-fn">pedido mais suave</p>
+            <p class="part-ex">“Can help me leh?”</p>
+            <p class="part-tr">Dá pra me ajudar, hein?</p>
+          </article>
+          <article class="part reveal">
+            <p class="part-p">lor</p>
+            <p class="part-fn">conformação: “fazer o quê”</p>
+            <p class="part-ex">“Like that lor.”</p>
+            <p class="part-tr">É assim mesmo.</p>
+          </article>
+          <article class="part reveal">
+            <p class="part-p">mah</p>
+            <p class="part-fn">algo óbvio</p>
+            <p class="part-ex">“He’s the boss mah.”</p>
+            <p class="part-tr">Ele é o chefe, ué.</p>
+          </article>
+        </div>
+        <p class="faixa reveal"><span><b>Can!</b> pode / sim</span><span><b>Shiok!</b> que delícia!</span></p>
+      </section>
+
+      <!-- 7 · COMPARANDO SOTAQUES -->
+      <section class="slide slide-sotaques" data-titulo="Comparando sotaques">
+        <header class="slide-head">
+          <p class="kicker">07 · Comparações</p>
+          <h2>Comparando sotaques</h2>
+        </header>
+        <table class="tabela reveal">
+          <thead>
+            <tr><th></th><th>“r” em <i>car</i></th><th>Ritmo</th><th>Marca registrada</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Britânico</th><td>não pronuncia</td><td>sílabas fortes e fracas</td><td>escrita <i>colour, centre</i></td></tr>
+            <tr><th>Americano</th><td><b>pronuncia</b></td><td>sílabas fortes e fracas</td><td>escrita <i>color, center</i></td></tr>
+            <tr><th>Australiano</th><td>não pronuncia</td><td>sílabas fortes e fracas</td><td>vogais de <i>“mate”</i></td></tr>
+            <tr class="sg"><th>Singapura</th><td>não pronuncia</td><td><b>mais regular</b></td><td>partículas <i>lah, leh, lor, mah</i></td></tr>
+          </tbody>
+        </table>
+        <p class="nota reveal">Singapura segue a escrita britânica, mas tem um ritmo e um vocabulário só seus.</p>
+      </section>
+
+      <!-- 8 · CULTURA -->
+      <section class="slide slide-cultura" data-titulo="Cultura e curiosidades">
+        <header class="slide-head">
+          <p class="kicker">08 · Curiosidades</p>
+          <h2>Cultura e identidade</h2>
+        </header>
+        <div class="fatos">
+          <article class="fato reveal">
+            <p class="fato-num">19</p>
+            <p class="fato-txt">palavras de Singapura entram no <b>Oxford English Dictionary</b> em 2016</p>
+            <p class="fato-ex">shiok · lepak · hawker centre</p>
+          </article>
+          <article class="fato reveal">
+            <p class="fato-num">2000</p>
+            <p class="fato-txt">o governo lança o <b>Speak Good English Movement</b>, que incentiva o inglês padrão</p>
+            <p class="fato-ex">evitar ou valorizar o Singlish?</p>
+          </article>
+          <article class="fato fato-id reveal">
+            <p class="fato-num">❤</p>
+            <p class="fato-txt">Para muitos, o Singlish é <b>identidade</b>: une chineses, malaios e indianos</p>
+            <p class="fato-ex">séries · comédias</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9 · CONCLUSÃO -->
+      <section class="slide slide-conclusao" data-titulo="Conclusão">
+        <div class="conc-texto">
+          <p class="kicker">09 · Conclusão</p>
+          <h2 class="conc-tit">O que aprendemos</h2>
+          <ol class="licoes">
+            <li class="reveal"><span><b>Herança britânica</b> + línguas chinesas, malaio e tâmil</span></li>
+            <li class="reveal"><span><b>Inglês padrão e Singlish</b> convivem, cada um no seu contexto</span></li>
+            <li class="reveal"><span><b>Singlish não é erro:</b> é cultura e identidade</span></li>
+          </ol>
+        </div>
+        <div class="conc-fim reveal">
+          <svg class="bandeira bandeira-sm" role="img" aria-label="Bandeira de Singapura"><use href="#bandeira"/></svg>
+          <p class="obrigado">Obrigado!</p>
+          <p class="obrigado-sl"><em>Thank you lah!</em></p>
+          <p class="perguntas">Perguntas?</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Aviso rápido -->
+  <div class="aviso-toast" id="toast" role="status" hidden></div>
+
+  <!-- Faixa do apresentador do slide atual (visível para a plateia) -->
+  <div class="quem" id="quem" aria-live="polite"></div>
+
+  <!-- Barra de progresso -->
+  <div class="progresso" aria-hidden="true"><div class="progresso-fill" id="progresso"></div></div>
+
+  <!-- Controles (somem quando o mouse fica parado) -->
+  <nav class="controles" id="controles" aria-label="Controles da apresentação">
+    <button type="button" id="btn-prev" aria-label="Slide anterior" title="Anterior (←)">&#8592;</button>
+    <span class="contador" id="contador">1 / 9</span>
+    <button type="button" id="btn-next" aria-label="Próximo slide" title="Próximo (→)">&#8594;</button>
+    <span class="sep"></span>
+    <button type="button" id="btn-grade" title="Todos os slides (G)">Slides</button>
+    <button type="button" id="btn-apres" title="Modo apresentador com roteiro (P)">Apresentador</button>
+    <a href="roteiros.html" target="_blank" rel="noopener" id="btn-roteiros" title="Roteiros completos, em outra aba (R)">Roteiros</a>
+    <button type="button" id="btn-tela" title="Tela cheia (F)">Tela cheia</button>
+    <button type="button" id="btn-ajuda" aria-label="Atalhos do teclado" title="Atalhos (?)">?</button>
+  </nav>
+
+  <!-- Visão geral dos slides -->
+  <div class="grade" id="grade" hidden>
+    <div class="grade-topo">
+      <p>Todos os slides <span>· clique para ir · Esc para fechar</span></p>
+      <button type="button" id="grade-fechar" aria-label="Fechar">✕</button>
+    </div>
+    <div class="grade-lista" id="grade-lista"></div>
+  </div>
+
+  <!-- Ajuda de atalhos -->
+  <div class="ajuda" id="ajuda" hidden>
+    <div class="ajuda-box">
+      <h3>Atalhos do teclado</h3>
+      <dl>
+        <dt>→ · Espaço · Page Down</dt><dd>próximo slide</dd>
+        <dt>← · Page Up</dt><dd>slide anterior</dd>
+        <dt>Home · End</dt><dd>primeiro · último slide</dd>
+        <dt>1 a 9</dt><dd>ir direto para o slide</dd>
+        <dt>F</dt><dd>tela cheia</dd>
+        <dt>G</dt><dd>todos os slides</dd>
+        <dt>P</dt><dd>abrir modo apresentador (outra janela)</dd>
+        <dt>R</dt><dd>roteiros completos</dd>
+        <dt>Esc</dt><dd>fechar janelas</dd>
+      </dl>
+      <button type="button" id="ajuda-fechar">Entendi</button>
+    </div>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>

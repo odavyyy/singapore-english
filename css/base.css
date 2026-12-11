@@ -1,0 +1,38 @@
+/* Base compartilhada: cores, fontes e reset */
+:root {
+  --papel: #FBF7F0;
+  --papel-2: #F3ECDF;
+  --tinta: #1C1A1F;
+  --tinta-2: #4A4650;
+  --linha: #DDD4C4;
+  --vermelho: #EF3340;      /* vermelho da bandeira (formas) */
+  --vermelho-txt: #C8102E;  /* vermelho mais escuro para texto (contraste) */
+  --serif: "Fraunces", "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--vermelho-txt);
+}
+
+:focus-visible { outline: 3px solid var(--vermelho-txt); outline-offset: 3px; }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modo apresentador · Singapore English & Singlish</title>
+  <link rel="icon" href="img/bandeira.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/apresentador.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-esq">
+      <p class="kicker">Modo apresentador</p>
+      <p class="aviso" id="aviso">Deixe esta janela no seu notebook e a apresentação no projetor.</p>
+    </div>
+    <div class="relogios">
+      <div class="cron">
+        <span id="cron">00:00</span>
+        <button type="button" id="cron-play">Iniciar</button>
+        <button type="button" id="cron-zerar">Zerar</button>
+      </div>
+      <span class="hora" id="hora">--:--</span>
+    </div>
+  </header>
+
+  <main class="corpo">
+    <section class="fala-area">
+      <div class="fala-topo">
+        <p class="slide-n"><span id="n">1</span> / <span id="total">9</span> · <span id="titulo">Capa</span></p>
+        <p class="quem">Fala: <b id="quem">—</b></p>
+      </div>
+      <div class="fala" id="fala"></div>
+      <div class="controle-fonte">
+        <span>Tamanho do texto</span>
+        <button type="button" id="fonte-menos" aria-label="Diminuir texto">A−</button>
+        <button type="button" id="fonte-mais" aria-label="Aumentar texto">A+</button>
+      </div>
+    </section>
+
+    <aside class="lateral">
+      <div class="bloco">
+        <p class="bloco-tit">Próximo slide</p>
+        <p class="proximo" id="proximo">—</p>
+      </div>
+      <div class="bloco">
+        <p class="bloco-tit">Pronúncia de apoio</p>
+        <dl class="pron" id="pron"></dl>
+      </div>
+      <div class="bloco">
+        <p class="bloco-tit">Ordem dos integrantes</p>
+        <ol class="ordem" id="ordem"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <nav class="rodape">
+    <button type="button" id="ant">&#8592; Anterior</button>
+    <div class="pontos" id="pontos"></div>
+    <button type="button" id="prox" class="prim">Próximo &#8594;</button>
+  </nav>
+
+  <script src="js/content.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/apresentador.js"></script>
+</body>
+</html>
