@@ -9,6 +9,11 @@
   var atual = 0;
   var dados = window.SG || { slides: [], integrantes: [] };
 
+  // Modo espelho: cópia passiva do telão dentro da tela do operador
+  // (index.html?espelho=atual mostra o slide do telão; ?espelho=proximo, o seguinte)
+  var esp = (/[?&]espelho=(atual|proximo)/.exec(location.search) || [])[1] || null;
+  if (esp) document.documentElement.classList.add("modo-espelho");
+
   var el = {
     progresso: document.getElementById("progresso"),
     contador: document.getElementById("contador"),
@@ -19,8 +24,23 @@
     ajuda: document.getElementById("ajuda")
   };
 
-  // A faixa "Apresenta: ..." fica dentro do palco para escalar junto
+  // A faixa "Apresenta: ..." e o aviso de áudio ficam dentro do palco para escalar junto
   stage.appendChild(el.quem);
+  var tocando = document.getElementById("tocando");
+  stage.appendChild(tocando);
+  var tocandoTimer = null;
+  function mostrarAudio(m) {
+    clearTimeout(tocandoTimer);
+    if (m.estado === "tocando") {
+      document.getElementById("tocando-termo").textContent = m.termo || "";
+      document.getElementById("tocando-dica").textContent = m.dica || "";
+      tocando.classList.add("visivel");
+      tocandoTimer = setTimeout(function () { tocando.classList.remove("visivel"); }, 15000); // segurança
+    } else {
+      // fica um instante na tela depois que o som acaba
+      tocandoTimer = setTimeout(function () { tocando.classList.remove("visivel"); }, 2500);
+    }
+  }
 
   function integrante(id) {
     for (var i = 0; i < dados.integrantes.length; i++) {
@@ -44,6 +64,7 @@
   var canal = null;
   try { canal = new BroadcastChannel("sg-apresentacao"); } catch (e) { canal = null; }
   function anunciar() {
+    if (esp) return;
     var msg = { tipo: "slide", indice: atual, total: total };
     if (canal) canal.postMessage(msg);
     try { localStorage.setItem("sg-slide", JSON.stringify({ indice: atual, t: Date.now() })); } catch (e) {}
@@ -51,13 +72,36 @@
   if (canal) {
     canal.onmessage = function (ev) {
       var m = ev.data || {};
+      if (esp) {
+        if (m.tipo === "slide") irEspelho(m.indice);
+        if (m.tipo === "audio" && esp === "atual") mostrarAudio(m);
+        return;
+      }
       if (m.tipo === "ir") ir(m.indice);
       if (m.tipo === "pedir") anunciar();
+      if (m.tipo === "audio") mostrarAudio(m);
     };
   }
+  function irEspelho(i) {
+    if (esp === "proximo") {
+      var fim = i + 1 >= total;
+      document.documentElement.classList.toggle("espelho-fim", fim);
+      if (!fim) ir(i + 1);
+    } else {
+      ir(i);
+    }
+  }
   window.addEventListener("storage", function (ev) {
+    if (esp) {
+      if (ev.key === "sg-slide" && ev.newValue) { try { irEspelho(JSON.parse(ev.newValue).indice); } catch (e) {} }
+      return;
+    }
     if (ev.key === "sg-ir" && ev.newValue) {
       try { ir(JSON.parse(ev.newValue).indice); } catch (e) {}
+    }
+    // reserva para navegadores sem BroadcastChannel
+    if (ev.key === "sg-audio" && ev.newValue && !canal) {
+      try { mostrarAudio(JSON.parse(ev.newValue)); } catch (e) {}
     }
   });
 
@@ -77,7 +121,7 @@
     // Na capa os nomes já aparecem; a faixa fica só nos outros slides
     el.quem.innerHTML = p && atual > 0 ? "Apresenta: <b>" + p.nome + "</b>" : "";
 
-    if (location.hash !== "#" + (atual + 1)) {
+    if (!esp && location.hash !== "#" + (atual + 1)) {
       try { history.replaceState(null, "", "#" + (atual + 1)); } catch (e) {}
     }
     marcarGrade();
@@ -95,6 +139,12 @@
     var n = parseInt(location.hash.replace("#", ""), 10);
     if (!isNaN(n) && n - 1 !== atual) ir(n - 1);
   });
+
+  // No espelho não há teclado, botões nem cliques: só acompanha o telão
+  if (esp) {
+    if (canal) canal.postMessage({ tipo: "pedir" });
+    return;
+  }
 
   /* ---------- Tela cheia ---------- */
   function telaCheia() {

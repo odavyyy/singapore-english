@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Modo apresentador · Singapore English & Singlish</title>
+  <title>Tela do operador · Singapore English & Singlish</title>
   <link rel="icon" href="img/bandeira.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +12,20 @@
   <link rel="stylesheet" href="css/apresentador.css">
 </head>
 <body>
+  <!--
+    Tela de quem fica no PC ajudando: troca os slides, toca os áudios
+    e controla o tempo. Quem apresenta fica de pé, olhando para a turma.
+  -->
   <header class="topo">
     <div class="topo-esq">
-      <p class="kicker">Modo apresentador</p>
-      <p class="aviso" id="aviso">Deixe esta janela no seu notebook e a apresentação no projetor.</p>
+      <p class="kicker">Tela do operador</p>
+      <p class="aviso" id="aviso">Procurando a apresentação…</p>
     </div>
     <div class="relogios">
-      <div class="cron">
+      <div class="cron" title="Tempo total da apresentação (meta: 5 a 7 min)">
+        <span class="cron-rot">Total</span>
         <span id="cron">00:00</span>
-        <button type="button" id="cron-play">Iniciar</button>
+        <button type="button" id="cron-play" class="prim">Iniciar</button>
         <button type="button" id="cron-zerar">Zerar</button>
       </div>
       <span class="hora" id="hora">--:--</span>
@@ -28,39 +33,51 @@
   </header>
 
   <main class="corpo">
-    <section class="fala-area">
-      <div class="fala-topo">
-        <p class="slide-n"><span id="n">1</span> / <span id="total">9</span> · <span id="titulo">Capa</span></p>
-        <p class="quem">Fala: <b id="quem">—</b></p>
+    <section class="col-telao">
+      <div class="rotulo-linha">
+        <p class="rotulo">No telão agora</p>
+        <p class="slide-n"><span id="n">1</span>/<span id="total">9</span> · <span id="titulo">Capa</span></p>
       </div>
-      <div class="fala" id="fala"></div>
-      <div class="controle-fonte">
-        <span>Tamanho do texto</span>
-        <button type="button" id="fonte-menos" aria-label="Diminuir texto">A−</button>
-        <button type="button" id="fonte-mais" aria-label="Aumentar texto">A+</button>
+      <div class="espelho"><iframe id="esp-atual" title="Slide que está no telão" tabindex="-1"></iframe></div>
+
+      <div class="deixa">
+        <p class="rotulo">Deixa para avançar</p>
+        <p class="deixa-txt" id="deixa">—</p>
+      </div>
+
+      <div class="nav-grande">
+        <button type="button" id="ant">&#8592; Voltar</button>
+        <button type="button" id="prox" class="prim">Avançar &#8594;</button>
       </div>
     </section>
 
-    <aside class="lateral">
+    <aside class="col-lado">
+      <div class="bloco bloco-quem">
+        <p class="rotulo">Quem fala agora</p>
+        <p class="quem-nome" id="quem">—</p>
+        <p class="quem-parte" id="quem-parte"></p>
+        <div class="quem-tempo">
+          <div class="barra"><div class="barra-fill" id="quem-barra"></div></div>
+          <p><span id="quem-gasto">0:00</span> de <span id="quem-meta">—</span></p>
+        </div>
+      </div>
+
       <div class="bloco">
-        <p class="bloco-tit">Próximo slide</p>
+        <p class="rotulo">Áudios deste slide <span class="dica">clique: toca aqui e o telão mostra a palavra</span></p>
+        <div class="pron" id="pron"></div>
+      </div>
+
+      <div class="bloco bloco-prox">
+        <p class="rotulo">Próximo slide</p>
+        <div class="espelho espelho-sm"><iframe id="esp-prox" title="Próximo slide" tabindex="-1"></iframe></div>
         <p class="proximo" id="proximo">—</p>
-      </div>
-      <div class="bloco">
-        <p class="bloco-tit">Pronúncia · só deste slide <span class="dica">▶ toca só aqui no PC</span></p>
-        <dl class="pron" id="pron"></dl>
-      </div>
-      <div class="bloco">
-        <p class="bloco-tit">Ordem dos integrantes</p>
-        <ol class="ordem" id="ordem"></ol>
       </div>
     </aside>
   </main>
 
-  <nav class="rodape">
-    <button type="button" id="ant">&#8592; Anterior</button>
+  <nav class="rodape" aria-label="Ir para o slide">
     <div class="pontos" id="pontos"></div>
-    <button type="button" id="prox" class="prim">Próximo &#8594;</button>
+    <p class="atalhos">→ / Espaço avança · ← volta · 1–9 vai direto</p>
   </nav>
 
   <script src="js/content.js"></script>

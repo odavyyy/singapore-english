@@ -125,8 +125,8 @@
           <article class="card reveal">
             <p class="card-lingua">Malaio</p>
             <p class="card-sub">língua dos malaios</p>
-            <p class="palavra">makan<br>alamak</p>
-            <p class="significado">comer · “ai, meu Deus!”</p>
+            <div class="par"><p class="palavra">makan</p><p class="significado">comer</p></div>
+            <div class="par par-2"><p class="palavra">alamak</p><p class="significado">“ai, meu Deus!”</p></div>
           </article>
           <article class="card reveal">
             <p class="card-lingua">Tâmil</p>
@@ -295,6 +295,16 @@
     </main>
   </div>
 
+  <!-- Palavra em destaque enquanto o áudio toca (comandado pelo modo apresentador) -->
+  <div class="tocando-agora" id="tocando" aria-live="polite">
+    <div class="ta-icone" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ta-txt">
+      <p class="ta-rotulo">Ouça a pronúncia</p>
+      <p class="ta-termo" id="tocando-termo"></p>
+      <p class="ta-dica" id="tocando-dica"></p>
+    </div>
+  </div>
+
   <!-- Aviso rápido -->
   <div class="aviso-toast" id="toast" role="status" hidden></div>
 
@@ -311,7 +321,7 @@
     <button type="button" id="btn-next" aria-label="Próximo slide" title="Próximo (→)">&#8594;</button>
     <span class="sep"></span>
     <button type="button" id="btn-grade" title="Todos os slides (G)">Slides</button>
-    <button type="button" id="btn-apres" title="Modo apresentador com roteiro (P)">Apresentador</button>
+    <button type="button" id="btn-apres" title="Tela do operador: troca slides e toca os áudios (P)">Operador</button>
     <a href="roteiros.html" target="_blank" rel="noopener" id="btn-roteiros" title="Roteiros completos, em outra aba (R)">Roteiros</a>
     <button type="button" id="btn-tela" title="Tela cheia (F)">Tela cheia</button>
     <button type="button" id="btn-ajuda" aria-label="Atalhos do teclado" title="Atalhos (?)">?</button>
@@ -337,7 +347,7 @@
         <dt>1 a 9</dt><dd>ir direto para o slide</dd>
         <dt>F</dt><dd>tela cheia</dd>
         <dt>G</dt><dd>todos os slides</dd>
-        <dt>P</dt><dd>abrir modo apresentador (outra janela)</dd>
+        <dt>P</dt><dd>abrir a tela do operador (outra janela)</dd>
         <dt>R</dt><dd>roteiros completos</dd>
         <dt>Esc</dt><dd>fechar janelas</dd>
       </dl>

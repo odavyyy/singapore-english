@@ -267,3 +267,50 @@ body.deck { overflow: hidden; background: #E7DFD1; height: 100vh; }
   #btn-ajuda, #btn-apres { display: none; }
   .quem { display: none; }
 }
+
+/* ============ Palavra em destaque enquanto o áudio toca ============ */
+.tocando-agora {
+  position: absolute; left: 50%; bottom: 44px; z-index: 8;
+  display: flex; align-items: center; gap: 26px;
+  min-width: 520px; max-width: 1000px;
+  padding: 22px 34px 22px 28px;
+  background: var(--tinta); color: #fff; border-radius: 16px;
+  border-left: 10px solid var(--vermelho);
+  box-shadow: 0 24px 60px -18px rgba(28, 26, 31, .55);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 20px);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.tocando-agora.visivel {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s;
+}
+.ta-icone { display: flex; align-items: center; gap: 6px; height: 64px; flex: none; }
+.ta-icone i { display: block; width: 8px; height: 20px; border-radius: 4px; background: var(--vermelho); }
+.tocando-agora.visivel .ta-icone i { animation: onda .9s ease-in-out infinite; }
+.ta-icone i:nth-child(2) { animation-delay: .12s !important; }
+.ta-icone i:nth-child(3) { animation-delay: .24s !important; }
+.ta-icone i:nth-child(4) { animation-delay: .36s !important; }
+.ta-icone i:nth-child(5) { animation-delay: .48s !important; }
+@keyframes onda { 0%, 100% { height: 16px; } 50% { height: 60px; } }
+.ta-rotulo { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #FF8A93; }
+.ta-termo { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 56px; line-height: 1.05; margin-top: 4px; }
+.ta-dica { font-size: 24px; color: #D8D2DE; margin-top: 6px; }
+.ta-dica:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .tocando-agora.visivel .ta-icone i { animation: none; height: 40px; } }
+
+/* Card com duas palavras (malaio): cada uma com seu significado */
+.card .par { margin-top: auto; }
+.card .par .palavra { margin-top: 0; font-size: 42px; line-height: 1.1; }
+.card .par .significado { margin-top: 2px; }
+.card .par-2 { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linha); }
+
+/* ============ Modo espelho (dentro da tela do operador) ============ */
+.modo-espelho body { background: var(--papel); cursor: default; }
+.modo-espelho .controles, .modo-espelho .progresso, .modo-espelho .grade,
+.modo-espelho .ajuda, .modo-espelho .aviso-toast { display: none !important; }
+.modo-espelho .stage { pointer-events: none; }
+.espelho-fim .stage::after {
+  content: "Fim da apresentação"; position: absolute; inset: 0; z-index: 20;
+  display: grid; place-items: center; background: var(--papel);
+  font: 700 64px var(--serif); color: var(--tinta-2);
+}

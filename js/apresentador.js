@@ -1,11 +1,13 @@
-/* Modo apresentador: mostra a fala do slide atual e controla a apresentação */
+/* Tela do operador: troca os slides, toca os áudios e controla o tempo */
 (function () {
   "use strict";
 
   var SG = window.SG;
+  SG.transmitirAudio = true; // o telão mostra a palavra enquanto o áudio toca
   var total = SG.slides.length;
   var atual = 0;
   var conectado = false;
+  var rodando = false, ultimo = 0, totalMs = 0, porQuem = {}, tick = null; // cronômetros
 
   function $(id) { return document.getElementById(id); }
   function integrante(id) {
@@ -17,30 +19,60 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  // Destaca em itálico os trechos entre aspas simples (palavras em inglês)
-  function formatar(t) {
-    return esc(t).replace(/'([^']+)'/g, "<em>$1</em>");
+  // "≈ 1 min 30 s" → 90
+  function segundos(t) {
+    var m = /(\d+)\s*min/.exec(t || ""), s = /(\d+)\s*s\b/.exec(t || "");
+    return (m ? +m[1] * 60 : 0) + (s ? +s[1] : 0);
+  }
+  function fmt(seg) {
+    seg = Math.floor(seg);
+    return Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0");
+  }
+  // Última frase da fala do slide: é a deixa para avançar
+  function deixa(s) {
+    var txt = s.fala[s.fala.length - 1];
+    var frases = txt.match(/[^.!?]+[.!?]+/g) || [txt];
+    var ult = frases[frases.length - 1].trim();
+    if (ult.length < 25 && frases.length > 1) ult = frases[frases.length - 2].trim() + " " + ult;
+    return ult.replace(/'([^']+)'/g, "$1");
   }
 
-  /* ---------- Desenho ---------- */
-  $("total").textContent = total;
+  /* ---------- Espelhos do telão ---------- */
+  $("esp-atual").src = "index.html?espelho=atual";
+  $("esp-prox").src = "index.html?espelho=proximo";
+  function escalarEspelhos() {
+    // A miniatura do telão encolhe para os botões Voltar/Avançar caberem sem rolar
+    var principal = document.querySelector(".col-telao .espelho");
+    principal.style.width = "";
+    var col = document.querySelector(".col-telao");
+    var outros = 0, filhos = col.children;
+    for (var i = 0; i < filhos.length; i++) if (filhos[i] !== principal) outros += filhos[i].offsetHeight;
+    outros += 12 * (filhos.length - 1); // espaços entre os blocos
+    var livre = document.querySelector(".corpo").clientHeight - 32 - outros;
+    var larg = Math.min(col.clientWidth, Math.max(320, livre * 16 / 9));
+    principal.style.width = larg + "px";
+    document.querySelectorAll(".espelho").forEach(function (box) {
+      var f = box.querySelector("iframe");
+      var s = box.clientWidth / 1280;
+      f.style.transform = "scale(" + s + ")";
+      box.style.height = (720 * s) + "px";
+    });
+  }
+  window.addEventListener("resize", escalarEspelhos);
+  escalarEspelhos();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(escalarEspelhos);
 
+  /* ---------- Botões dos slides ---------- */
+  $("total").textContent = total;
   var pontos = $("pontos");
   SG.slides.forEach(function (s, i) {
+    var p = integrante(s.quem);
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = i + 1;
+    b.innerHTML = "<b>" + (i + 1) + "</b><span>" + esc(p ? p.nome.split(" ")[0] : "") + "</span>";
     b.title = s.titulo;
     b.addEventListener("click", function () { pedirIr(i); });
     pontos.appendChild(b);
-  });
-
-  var ordem = $("ordem");
-  SG.integrantes.forEach(function (p) {
-    var li = document.createElement("li");
-    li.id = "ordem-" + p.id;
-    li.innerHTML = "<b>" + esc(p.nome) + "</b><span>slides " + p.slides.join(" e ") + " · " + esc(p.tempo) + "</span>";
-    ordem.appendChild(li);
   });
 
   function mostrar(n) {
@@ -51,50 +83,49 @@
     $("n").textContent = atual + 1;
     $("titulo").textContent = s.titulo;
     $("quem").textContent = p ? p.nome : "—";
-    $("fala").innerHTML = s.fala.map(function (par) { return "<p>" + formatar(par) + "</p>"; }).join("");
-    $("fala").scrollTop = 0;
+    $("quem-parte").textContent = p ? p.parte + " · slides " + p.slides.join(" e ") : "";
+    $("deixa").innerHTML = atual === total - 1
+      ? "Último slide: depois do agradecimento, abram para perguntas."
+      : "Avance quando ouvir: <q>" + esc(deixa(s)) + "</q>";
 
     var prox = SG.slides[atual + 1];
     if (prox) {
       var pp = integrante(prox.quem);
       var troca = pp && p && pp.id !== p.id;
       $("proximo").innerHTML = (atual + 2) + " · " + esc(prox.titulo) +
-        "<span class='" + (troca ? "troca" : "") + "'>" + (troca ? "passa para " : "continua com ") + esc(pp ? pp.nome.split(" ")[0] : "") + "</span>";
+        (troca ? "<span class='troca'>troca: fala " + esc(pp.nome.split(" ")[0]) + "</span>"
+               : "<span>continua com " + esc(pp ? pp.nome.split(" ")[0] : "") + "</span>");
     } else {
       $("proximo").innerHTML = "Fim da apresentação<span>perguntas da turma</span>";
     }
 
     $("pron").innerHTML = (s.pronuncia || []).map(function (par) {
-      return "<dt>" + SG.botaoOuvir(par[0]) + esc(par[0]) + "</dt><dd>" + esc(par[1]) + "</dd>";
-    }).join("") || "<dd>Nenhuma palavra em inglês neste slide.</dd>";
+      return SG.itemOuvir(par[0], par[1]);
+    }).join("") || "<p class='pron-vazio'>Nenhuma palavra em inglês neste slide.</p>";
 
     var bs = pontos.children;
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("atual", i === atual);
-    SG.integrantes.forEach(function (q) {
-      $("ordem-" + q.id).classList.toggle("atual", p && q.id === p.id);
-    });
-
     $("ant").disabled = atual === 0;
     $("prox").disabled = atual === total - 1;
     try { history.replaceState(null, "", "#" + (atual + 1)); } catch (e) {}
+    atualizarTempoQuem();
   }
 
-  /* ---------- Sincronização com a janela da apresentação ---------- */
+  /* ---------- Sincronização com o telão ---------- */
   var canal = null;
   try { canal = new BroadcastChannel("sg-apresentacao"); } catch (e) {}
 
   function pedirIr(n) {
     n = Math.max(0, Math.min(total - 1, n));
-    mostrar(n); // atualiza aqui mesmo se a apresentação não estiver aberta
+    mostrar(n);
     if (canal) canal.postMessage({ tipo: "ir", indice: n });
     try { localStorage.setItem("sg-ir", JSON.stringify({ indice: n, t: Date.now() })); } catch (e) {}
   }
-
   function recebeu(indice) {
     if (!conectado) {
       conectado = true;
-      $("aviso").textContent = "Conectado à apresentação: os botões daqui mudam o slide do projetor.";
-      $("aviso").classList.add("ok");
+      $("aviso").textContent = "Conectado: o que você fizer aqui aparece no telão.";
+      $("aviso").className = "aviso ok";
     }
     if (indice !== atual) mostrar(indice);
   }
@@ -115,9 +146,10 @@
   if (canal) canal.postMessage({ tipo: "pedir" });
   setTimeout(function () {
     if (!conectado) {
-      $("aviso").textContent = "Apresentação não conectada. Abra pelo botão “Apresentador” da apresentação (ou tecla P). Dá para ler os roteiros mesmo assim.";
+      $("aviso").textContent = "Telão não conectado. Abra a apresentação e aperte P (ou o botão “Apresentador”).";
+      $("aviso").className = "aviso erro";
     }
-  }, 1200);
+  }, 1500);
 
   $("ant").addEventListener("click", function () { pedirIr(atual - 1); });
   $("prox").addEventListener("click", function () { pedirIr(atual + 1); });
@@ -134,36 +166,40 @@
     }
   });
 
-  /* ---------- Tamanho do texto ---------- */
-  var tam = parseFloat(localStorage.getItem("sg-fonte")) || 24;
-  function aplicarFonte() {
-    document.documentElement.style.setProperty("--fala", tam + "px");
-    try { localStorage.setItem("sg-fonte", tam); } catch (e) {}
+  /* ---------- Cronômetro total e tempo de cada integrante ---------- */
+  function passo() {
+    var agora = Date.now(), d = agora - ultimo;
+    ultimo = agora;
+    totalMs += d;
+    var q = SG.slides[atual].quem;
+    porQuem[q] = (porQuem[q] || 0) + d;
+    atualizarRelogios();
   }
-  $("fonte-menos").addEventListener("click", function () { tam = Math.max(16, tam - 2); aplicarFonte(); });
-  $("fonte-mais").addEventListener("click", function () { tam = Math.min(40, tam + 2); aplicarFonte(); });
-  aplicarFonte();
-
-  /* ---------- Cronômetro e relógio ---------- */
-  var inicio = null, acumulado = 0, tick = null;
-  function fmt(ms) {
-    var s = Math.floor(ms / 1000);
-    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  function atualizarRelogios() {
+    var seg = Math.floor(totalMs / 1000);
+    $("cron").textContent = String(Math.floor(seg / 60)).padStart(2, "0") + ":" + String(seg % 60).padStart(2, "0");
+    $("cron").classList.toggle("passou", totalMs > 7 * 60 * 1000);
+    atualizarTempoQuem();
   }
-  function atualizarCron() {
-    var ms = acumulado + (inicio ? Date.now() - inicio : 0);
-    $("cron").textContent = fmt(ms);
-    $("cron").classList.toggle("passou", ms > 7 * 60 * 1000);
+  function atualizarTempoQuem() {
+    var s = SG.slides[atual], p = integrante(s.quem);
+    if (!p) return;
+    var meta = segundos(p.tempo), gasto = (porQuem[p.id] || 0) / 1000;
+    $("quem-gasto").textContent = fmt(gasto);
+    $("quem-meta").textContent = fmt(meta);
+    $("quem-barra").style.width = (meta ? Math.min(100, gasto / meta * 100) : 0) + "%";
+    $("quem-barra").classList.toggle("passou", gasto > meta);
   }
   $("cron-play").addEventListener("click", function () {
-    if (inicio) { acumulado += Date.now() - inicio; inicio = null; clearInterval(tick); this.textContent = "Continuar"; }
-    else { inicio = Date.now(); tick = setInterval(atualizarCron, 250); this.textContent = "Pausar"; }
-    atualizarCron();
+    if (rodando) { passo(); rodando = false; clearInterval(tick); this.textContent = "Continuar"; }
+    else { rodando = true; ultimo = Date.now(); tick = setInterval(passo, 250); this.textContent = "Pausar"; }
   });
   $("cron-zerar").addEventListener("click", function () {
-    inicio = null; acumulado = 0; clearInterval(tick);
-    $("cron-play").textContent = "Iniciar"; atualizarCron();
+    rodando = false; clearInterval(tick); totalMs = 0; porQuem = {};
+    $("cron-play").textContent = "Iniciar"; atualizarRelogios();
   });
+  atualizarRelogios();
+
   function relogio() {
     var d = new Date();
     $("hora").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");

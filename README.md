@@ -17,12 +17,12 @@ Duração estimada: 6 a 7 minutos.
 ## As três páginas
 
 - **`index.html`**: a apresentação, que vai no projetor.
-- **`apresentador.html`**: o modo apresentador, com a fala completa do slide atual, o próximo slide, a pronúncia de apoio e um cronômetro. Abre numa janela separada e controla a apresentação. A plateia não vê.
+- **`apresentador.html`**: a **tela do operador**, para quem fica no PC ajudando enquanto os colegas apresentam de pé. Mostra o que está no telão e o próximo slide, a "deixa" (a frase que avisa a hora de avançar), quem está falando e quanto tempo já usou, e os áudios das palavras do slide atual. Clicando num áudio, o som toca e **o telão mostra a palavra e como se pronuncia**. Abre numa janela separada (tecla P) e controla a apresentação.
 - **`roteiros.html`**: os roteiros completos de cada integrante, com o tempo estimado, a pronúncia de apoio de cada slide e as referências. Dá para imprimir.
 
 ## Áudios de pronúncia
 
-Cada palavra em inglês tem um botão ▶ no modo apresentador (só as do slide atual, tocando no PC) e nos roteiros. Os áudios ficam em `audio/` e foram gerados por IA no Voice Studio, com uma voz configurada para soar próxima do inglês de Singapura, com ritmo sílaba por sílaba. Os exemplos de "color / center" usam sotaque americano, "mate" usa australiano, e "banana" mostra primeiro o britânico e depois o de Singapura. É uma aproximação: não é a gravação de um falante nativo.
+Cada palavra em inglês tem um botão ▶ na tela do operador (só as do slide atual; o telão mostra a palavra enquanto toca) e nos roteiros. Os áudios ficam em `audio/` e foram gerados por IA no Voice Studio, com uma voz configurada para soar próxima do inglês de Singapura, com ritmo sílaba por sílaba. Os exemplos de "color / center" usam sotaque americano, "mate" usa australiano, e "banana" mostra primeiro o britânico e depois o de Singapura. É uma aproximação: não é a gravação de um falante nativo.
 
 Para refazer os áudios (com o Voice Studio aberto): `node .claude/gerar-audios.js`.
 
@@ -36,7 +36,7 @@ Para refazer os áudios (com o Voice Studio aberto): `node .claude/gerar-audios.
 | 1 a 9 | ir direto para o slide |
 | F | tela cheia |
 | G | todos os slides (visão geral) |
-| P | abrir o modo apresentador |
+| P | abrir a tela do operador |
 | R | roteiros completos |
 | ? | lista de atalhos |
 | Esc | fechar janelas |
@@ -46,8 +46,8 @@ Também dá para clicar no lado direito do slide para avançar, no lado esquerdo
 ## Como usar na sala de aula
 
 1. Abra a apresentação no computador ligado ao projetor e aperte **F** para tela cheia.
-2. Se quiser usar o roteiro, aperte **P** antes. Uma janela do modo apresentador abre: deixe-a na tela do notebook (modo "Estender" no Windows: tecla Windows + P) e a apresentação no projetor.
-3. Os botões **Anterior/Próximo** do modo apresentador trocam o slide do projetor.
+2. Aperte **P** para abrir a tela do operador. Deixe essa janela na tela do notebook (Windows + P → "Estender") e a apresentação no projetor.
+3. Quem fica no PC usa **Avançar/Voltar** e os botões de áudio. Quem apresenta fica de pé, olhando para a turma, e treina a fala antes pelos roteiros (`roteiros.html`).
 
 > O modo apresentador sincroniza com a apresentação quando as duas janelas estão abertas no **mesmo navegador**. Funciona melhor pelo link do GitHub Pages. Se o computador da escola não tiver internet, abra o `index.html` com dois cliques: os slides funcionam normalmente, só as fontes trocam por fontes do sistema.
 
