@@ -63,7 +63,8 @@
     player.src = b.getAttribute("data-audio");
     player.currentTime = 0;
     player.play().then(function () {
-      avisar({ tipo: "audio", estado: "tocando", termo: b.getAttribute("data-termo"), dica: b.getAttribute("data-dica") });
+      avisar({ tipo: "audio", estado: "tocando", termo: b.getAttribute("data-termo"), dica: b.getAttribute("data-dica"),
+        dur: isFinite(player.duration) ? player.duration : 2 });
     }).catch(function () { parar(); });
   });
 })();

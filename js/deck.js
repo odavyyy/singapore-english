@@ -35,11 +35,16 @@
       document.getElementById("tocando-termo").textContent = m.termo || "";
       document.getElementById("tocando-dica").textContent = m.dica || "";
       tocando.classList.add("visivel");
-      tocandoTimer = setTimeout(function () { tocando.classList.remove("visivel"); }, 15000); // segurança
+      // some sozinho logo depois do fim do áudio (máx. 6 s), mesmo sem o aviso de "parado"
+      var ms = Math.min(6000, ((+m.dur || 2) * 1000) + 1000);
+      tocandoTimer = setTimeout(esconderAudio, ms);
     } else {
-      // fica um instante na tela depois que o som acaba
-      tocandoTimer = setTimeout(function () { tocando.classList.remove("visivel"); }, 2500);
+      tocandoTimer = setTimeout(esconderAudio, 700);
     }
+  }
+  function esconderAudio() {
+    clearTimeout(tocandoTimer);
+    tocando.classList.remove("visivel");
   }
 
   function integrante(id) {
@@ -108,6 +113,7 @@
   /* ---------- Navegação ---------- */
   function ir(n) {
     n = Math.max(0, Math.min(total - 1, n | 0));
+    if (n !== atual) esconderAudio(); // trocou de slide: tira o aviso de áudio
     slides[atual].classList.remove("ativo");
     slides[atual].setAttribute("aria-hidden", "true");
     atual = n;
