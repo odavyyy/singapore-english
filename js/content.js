@@ -3,6 +3,7 @@
  * Usado pela apresentação (index.html), pelo modo apresentador
  * (apresentador.html) e pela página de roteiros (roteiros.html).
  * Para mudar uma fala, edite só este arquivo.
+ * "pronuncia" de cada slide: termos em inglês daquele slide (com áudio em audio/).
  */
 window.SG = {
   titulo: "Singapore English & Singlish",
@@ -14,75 +15,35 @@ window.SG = {
       nome: "Davy dos Santos Mendes",
       parte: "Introdução e história",
       slides: [1, 2],
-      tempo: "≈ 1 min 30 s",
-      pronuncia: [
-        ["Singapore", "sín-ga-pór"],
-        ["Singlish", "SÍN-glish"],
-        ["Stamford Raffles", "STÉM-ford RÉ-fous"]
-      ]
+      tempo: "≈ 1 min 30 s"
     },
     {
       id: "eduardo",
       nome: "Eduardo Yamanaka",
       parte: "Influências culturais e Singlish",
       slides: [3, 4],
-      tempo: "≈ 1 min 30 s",
-      pronuncia: [
-        ["kiasu", "quiá-ssu"],
-        ["makan", "MÁ-kan"],
-        ["alamak", "a-la-MÁK"],
-        ["macha", "MÁ-tcha"],
-        ["Is it possible?", "iz it PÓ-ssi-bou?"],
-        ["Can or not?", "kén ór nót?"],
-        ["I have already eaten", "ai rév ól-RÉ-di ÍI-ten"],
-        ["I eat already", "ai íit ól-RÉ-di"],
-      ]
+      tempo: "≈ 1 min 30 s"
     },
     {
       id: "evilayne",
       nome: "Evilayne Dalbão",
       parte: "Pronúncia",
       slides: [5],
-      tempo: "≈ 1 min 10 s",
-      pronuncia: [
-        ["think", "língua entre os dentes (θink); em Singapura: tink"],
-        ["this", "língua entre os dentes (ðis); em Singapura: dis"],
-        ["best", "bést → bés"],
-        ["beat / bit", "bíit / bit"],
-        ["pool / pull", "púul / pul"],
-        ["car", "cá"]
-      ]
+      tempo: "≈ 1 min 10 s"
     },
     {
       id: "gustavo",
       nome: "Gustavo Mauricio",
       parte: "Expressões e comparações",
       slides: [6, 7],
-      tempo: "≈ 1 min 30 s",
-      pronuncia: [
-        ["lah / leh / lor / mah", "lá / lê / lór / má"],
-        ["Come lah!", "câm lá!"],
-        ["Can help me leh?", "kén rélp mi lê?"],
-        ["Like that lor.", "laik dét lór"],
-        ["He's the boss mah.", "ríz dâ bós má"],
-        ["Shiok!", "xiók!"],
-        ["colour / centre", "CÂ-lâr / SÉN-târ"],
-        ["mate", "méit"]
-      ]
+      tempo: "≈ 1 min 30 s"
     },
     {
       id: "luis",
       nome: "Luis Eduardo",
       parte: "Curiosidades e conclusão",
       slides: [8, 9],
-      tempo: "≈ 1 min 10 s",
-      pronuncia: [
-        ["Oxford English Dictionary", "ÓKS-ford ÍN-glish DÍK-shâ-né-ri"],
-        ["shiok / lepak", "xiók / LÊ-pak"],
-        ["hawker centre", "RÓ-kâr SÉN-târ"],
-        ["Speak Good English Movement", "spíik gud ÍN-glish MUV-ment"],
-        ["Thank you lah!", "fênk iú lá!"]
-      ]
+      tempo: "≈ 1 min 10 s"
     }
   ],
 
@@ -90,6 +51,7 @@ window.SG = {
   slides: [
     {
       n: 1, titulo: "Capa", quem: "davy",
+      pronuncia: [["Singapore English","sín-ga-pór ÍN-glish"], ["Singlish","SÍN-glish"]],
       fala: [
         "Bom dia, pessoal! O nosso tema é Singapore English e Singlish, ou seja, o inglês falado em Singapura.",
         "O grupo é formado por mim, Davy, e pelo Eduardo, pela Evilayne, pelo Gustavo e pelo Luis Eduardo. Eu vou começar com a introdução e a história."
@@ -97,6 +59,7 @@ window.SG = {
     },
     {
       n: 2, titulo: "História", quem: "davy",
+      pronuncia: [["Stamford Raffles","STÉM-ford RÉ-fous"]],
       fala: [
         "Singapura é um país pequeno do Sudeste Asiático. É uma ilha no sul da Península Malaia, entre a Malásia e a Indonésia, perto da linha do Equador. Hoje tem cerca de seis milhões de habitantes.",
         "O inglês chegou com os britânicos. Em 1819, o britânico Stamford Raffles criou um posto comercial na ilha. Em 1867, Singapura virou colônia da Coroa britânica. Nessa época, o inglês virou a língua do governo, do comércio e de muitas escolas.",
@@ -107,6 +70,7 @@ window.SG = {
     },
     {
       n: 3, titulo: "Influências culturais", quem: "eduardo",
+      pronuncia: [["kiasu","quiá-ssu"], ["makan","MÁ-kan"], ["alamak","a-la-MÁK"], ["macha","MÁ-tcha"]],
       fala: [
         "Obrigado, Davy. Singapura é um país multicultural. A maior parte da população tem origem chinesa, depois vêm os malaios e os indianos. Cada grupo trouxe a sua língua, e essas línguas influenciaram o inglês de lá.",
         "Das línguas chinesas, principalmente do hokkien, vêm palavras como 'kiasu', que é o medo de ficar para trás ou de perder uma oportunidade.",
@@ -116,6 +80,7 @@ window.SG = {
     },
     {
       n: 4, titulo: "O que é Singlish?", quem: "eduardo",
+      pronuncia: [["Standard Singapore English","STÉN-dard sín-ga-pór ÍN-glish"], ["Is it possible?","iz it PÓ-ssi-bou?"], ["Can or not?","kén ór nót?"], ["I have already eaten","ai rév ól-RÉ-di ÍI-ten"], ["I eat already","ai íit ól-RÉ-di"]],
       fala: [
         "Essa mistura deu origem ao Singlish. O Singlish é a forma informal do inglês de Singapura, usada entre amigos, na família e no dia a dia. E é importante dizer: Singlish não é inglês errado. Ele tem regras próprias de gramática e de vocabulário.",
         "Já o Standard Singapore English, o inglês padrão de Singapura, é usado na escola, no trabalho, nos jornais e no governo.",
@@ -125,9 +90,11 @@ window.SG = {
     },
     {
       n: 5, titulo: "Pronúncia", quem: "evilayne",
+      pronuncia: [["banana","britânico: bâ-NÁ-nâ · Singapura: BÁ-NÁ-NÁ"], ["think / tink","língua entre os dentes (θink) → tink"], ["this / dis","língua entre os dentes (ðis) → dis"], ["best / bes","bést → bés"], ["beat / bit","bíit / bit"], ["pool / pull","púul / pul"], ["car","cá"]],
       fala: [
         "Obrigada, Eduardo. A pronúncia muda de pessoa para pessoa, então o que eu vou mostrar são características comuns, e não regras para todo mundo.",
         "Primeiro, o ritmo. No inglês britânico e no americano, algumas sílabas são fortes e outras quase somem. No inglês de Singapura, as sílabas costumam ter uma duração mais parecida, então a fala soa mais regular, sílaba por sílaba. A entonação também muda: muitas vezes a última palavra da frase ganha mais destaque.",
+        "Vejam no slide a palavra 'banana': no britânico só o 'NA' é forte; em Singapura, as três sílabas soam parecidas.",
         "Segundo, as consoantes. Na fala informal, o som de 'th' pode virar 't' ou 'd': 'think' soa como 'tink', e 'this' soa como 'dis'. E as consoantes no fim das palavras ficam mais fracas: 'best' pode soar como 'bes'.",
         "Terceiro, as vogais. Muitas vezes não há diferença entre vogal longa e curta, então 'beat' e 'bit', ou 'pool' e 'pull', podem soar iguais.",
         "E, por último, como no inglês britânico, o 'r' no fim das palavras normalmente não é pronunciado: 'car' soa como 'cá'.",
@@ -136,6 +103,7 @@ window.SG = {
     },
     {
       n: 6, titulo: "Expressões típicas", quem: "gustavo",
+      pronuncia: [["lah","lá"], ["leh","lê"], ["lor","lór"], ["mah","má"], ["Come lah!","câm lá!"], ["Can help me leh?","kén rélp mi lê?"], ["Like that lor.","laik dét lór"], ["He’s the boss mah.","ríz dâ bós má"], ["Can!","kén!"], ["Shiok!","xiók!"]],
       fala: [
         "Valeu, Evilayne. Uma das marcas mais famosas do Singlish são as partículas no fim da frase. Elas não mudam o sentido principal, mas mostram a emoção ou a atitude de quem fala. E o sentido depende muito do tom de voz e da situação.",
         "'Lah' é a mais conhecida. Ela dá ênfase ou deixa o pedido mais amigável: 'Come lah!' é tipo “Vem, vai!”.",
@@ -147,6 +115,7 @@ window.SG = {
     },
     {
       n: 7, titulo: "Comparando sotaques", quem: "gustavo",
+      pronuncia: [["colour / centre","CÂ-lâr / SÉN-târ"], ["color / center","CÂ-lâr / SÉN-târ (americano)"], ["mate","méit"]],
       fala: [
         "Agora vamos comparar com outros sotaques. O inglês de Singapura se parece com o britânico em duas coisas: o 'r' do fim da palavra geralmente não é pronunciado, e a escrita segue o padrão britânico, como 'colour' e 'centre'.",
         "No inglês americano, o 'r' é bem marcado. E no australiano as vogais são bem características, como em 'mate'.",
@@ -155,6 +124,7 @@ window.SG = {
     },
     {
       n: 8, titulo: "Cultura e curiosidades", quem: "luis",
+      pronuncia: [["Oxford English Dictionary","ÓKS-ford ÍN-glish DÍK-shâ-né-ri"], ["shiok","xiók"], ["lepak","LÊ-pak"], ["hawker centre","RÓ-kâr SÉN-târ"], ["Speak Good English Movement","spíik gud ÍN-glish MUV-ment"]],
       fala: [
         "Obrigado, Gustavo. Algumas curiosidades. Em 2016, o famoso dicionário Oxford English Dictionary incluiu 19 palavras do inglês de Singapura, como 'shiok', 'lepak', que é ficar à toa, e 'hawker centre', que são as praças de comida de rua.",
         "Por outro lado, em 2000 o governo lançou o Speak Good English Movement, uma campanha para incentivar o inglês padrão. Isso gerou um debate: o Singlish deve ser evitado ou valorizado?",
@@ -163,6 +133,7 @@ window.SG = {
     },
     {
       n: 9, titulo: "Conclusão", quem: "luis",
+      pronuncia: [["Thank you lah!","fênk iú lá!"]],
       fala: [
         "Para concluir: o inglês de Singapura nasceu com a colonização britânica, mas foi transformado pelas línguas chinesas, pelo malaio e pelo tâmil.",
         "Hoje, o inglês padrão e o Singlish convivem, cada um no seu contexto. E o Singlish não é um erro: é uma expressão da cultura e da identidade de Singapura.",

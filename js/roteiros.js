@@ -29,11 +29,13 @@
     falas.forEach(function (s) {
       html += "<div class='r-slide'><p class='r-slide-tit'>Slide " + s.n + " · " + esc(s.titulo) + "</p>";
       html += s.fala.map(function (par) { return "<p>" + formatar(par) + "</p>"; }).join("");
+      if (s.pronuncia && s.pronuncia.length) {
+        html += "<div class='r-pron'><p class='r-pron-tit'>Pronúncia · slide " + s.n + "</p><dl>";
+        html += s.pronuncia.map(function (x) { return "<dt>" + SG.botaoOuvir(x[0]) + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("");
+        html += "</dl></div>";
+      }
       html += "</div>";
     });
-    html += "<div class='r-pron'><p class='r-pron-tit'>Pronúncia de apoio</p><p class='r-pron-dica'>Aperte ▶ para ouvir (voz gerada por IA no Voice Studio).</p><dl>";
-    html += p.pronuncia.map(function (x) { return "<dt>" + SG.botaoOuvir(x[0]) + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("");
-    html += "</dl></div>";
 
     var sec = document.createElement("section");
     sec.className = "roteiro";

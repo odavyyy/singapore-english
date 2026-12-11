@@ -18,7 +18,13 @@ Duração estimada: 6 a 7 minutos.
 
 - **`index.html`**: a apresentação, que vai no projetor.
 - **`apresentador.html`**: o modo apresentador, com a fala completa do slide atual, o próximo slide, a pronúncia de apoio e um cronômetro. Abre numa janela separada e controla a apresentação. A plateia não vê.
-- **`roteiros.html`**: os roteiros completos de cada integrante, com o tempo estimado, a pronúncia de apoio e as referências. Dá para imprimir.
+- **`roteiros.html`**: os roteiros completos de cada integrante, com o tempo estimado, a pronúncia de apoio de cada slide e as referências. Dá para imprimir.
+
+## Áudios de pronúncia
+
+Cada palavra em inglês tem um botão ▶ no modo apresentador (só as do slide atual, tocando no PC) e nos roteiros. Os áudios ficam em `audio/` e foram gerados por IA no Voice Studio, com uma voz configurada para soar próxima do inglês de Singapura, com ritmo sílaba por sílaba. Os exemplos de "color / center" usam sotaque americano, "mate" usa australiano, e "banana" mostra primeiro o britânico e depois o de Singapura. É uma aproximação: não é a gravação de um falante nativo.
+
+Para refazer os áudios (com o Voice Studio aberto): `node .claude/gerar-audios.js`.
 
 ## Atalhos do teclado
 

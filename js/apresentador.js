@@ -64,9 +64,9 @@
       $("proximo").innerHTML = "Fim da apresentação<span>perguntas da turma</span>";
     }
 
-    $("pron").innerHTML = p ? p.pronuncia.map(function (par) {
+    $("pron").innerHTML = (s.pronuncia || []).map(function (par) {
       return "<dt>" + SG.botaoOuvir(par[0]) + esc(par[0]) + "</dt><dd>" + esc(par[1]) + "</dd>";
-    }).join("") : "";
+    }).join("") || "<dd>Nenhuma palavra em inglês neste slide.</dd>";
 
     var bs = pontos.children;
     for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("atual", i === atual);

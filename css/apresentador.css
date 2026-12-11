@@ -60,6 +60,8 @@ body { display: grid; grid-template-rows: auto 1fr auto; background: #1C1A1F; co
 }
 
 /* Botão de ouvir a pronúncia */
+.bloco-tit .dica { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; color: #6F6878; margin-top: 2px; }
+.pron dt { font-size: 17px; }
 .pron dt { display: flex; align-items: center; gap: 8px; }
 .ouvir {
   flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0;
